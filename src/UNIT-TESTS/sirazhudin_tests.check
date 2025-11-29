@@ -1,0 +1,547 @@
+// checkmk clean_mode=1 sirazhudin_tests.check > sirazhudin_tests.c
+
+#include "../s21_decimal.h"
+
+#test comparison_operators1
+    s21_decimal a = s21_str_to_decimal("792.28162514264337593543");
+    s21_decimal b = s21_str_to_decimal("792.28162514264337593543");
+    ck_assert_int_eq(0, s21_is_less(a,b));
+    ck_assert_int_eq(1, s21_is_less_or_equal(a,b));
+    ck_assert_int_eq(1, s21_is_greater_or_equal(a,b));
+    ck_assert_int_eq(0, s21_is_greater(a,b));
+    ck_assert_int_eq(1, s21_is_equal(a,b));
+    ck_assert_int_eq(0, s21_is_not_equal(a,b));
+
+#test comparison_operators2
+    s21_decimal a = s21_str_to_decimal("792.28162514264337593543");
+    s21_decimal b = s21_str_to_decimal("79228162514.264337593543");
+    ck_assert_int_eq(1, s21_is_less(a,b));
+    ck_assert_int_eq(1, s21_is_less_or_equal(a,b));
+    ck_assert_int_eq(0, s21_is_greater_or_equal(a,b));
+    ck_assert_int_eq(0, s21_is_greater(a,b));
+    ck_assert_int_eq(0, s21_is_equal(a,b));
+    ck_assert_int_eq(1, s21_is_not_equal(a,b));
+
+#test comparison_operators3
+    s21_decimal a = s21_str_to_decimal("0");
+    s21_decimal b = s21_str_to_decimal("-0");
+    ck_assert_int_eq(0, s21_is_less(a,b));
+    ck_assert_int_eq(1, s21_is_less_or_equal(a,b));
+    ck_assert_int_eq(1, s21_is_greater_or_equal(a,b));
+    ck_assert_int_eq(0, s21_is_greater(a,b));
+    ck_assert_int_eq(1, s21_is_equal(a,b));
+    ck_assert_int_eq(0, s21_is_not_equal(a,b));
+
+#test comparison_operators4
+    s21_decimal a = s21_str_to_decimal("79228162514264337593543950335");
+    s21_decimal b = s21_str_to_decimal("79228162514264337593543950334");
+    ck_assert_int_eq(0, s21_is_less(a,b));
+    ck_assert_int_eq(0, s21_is_less_or_equal(a,b));
+    ck_assert_int_eq(1, s21_is_greater_or_equal(a,b));
+    ck_assert_int_eq(1, s21_is_greater(a,b));
+    ck_assert_int_eq(0, s21_is_equal(a,b));
+    ck_assert_int_eq(1, s21_is_not_equal(a,b));
+
+#test comparison_operators5
+    s21_decimal a = s21_str_to_decimal("0.9228162514264337593543950335");
+    s21_decimal b = s21_str_to_decimal("0.9228162514264337593543950334");
+    ck_assert_int_eq(0, s21_is_less(a,b));
+    ck_assert_int_eq(0, s21_is_less_or_equal(a,b));
+    ck_assert_int_eq(1, s21_is_greater_or_equal(a,b));
+    ck_assert_int_eq(1, s21_is_greater(a,b));
+    ck_assert_int_eq(0, s21_is_equal(a,b));
+    ck_assert_int_eq(1, s21_is_not_equal(a,b));
+
+#test comparison_operators6
+    s21_decimal a = s21_str_to_decimal("-0.9228162514264337593543950335");
+    s21_decimal b = s21_str_to_decimal("-0.9228162514264337593543950334");
+    ck_assert_int_eq(1, s21_is_less(a,b));
+    ck_assert_int_eq(1, s21_is_less_or_equal(a,b));
+    ck_assert_int_eq(0, s21_is_greater_or_equal(a,b));
+    ck_assert_int_eq(0, s21_is_greater(a,b));
+    ck_assert_int_eq(0, s21_is_equal(a,b));
+    ck_assert_int_eq(1, s21_is_not_equal(a,b));
+
+#test comparison_operators7
+    s21_decimal a = s21_str_to_decimal("-0.9228162514264337593543950335");
+    s21_decimal b = s21_str_to_decimal("0.9228162514264337593543950334");
+    ck_assert_int_eq(1, s21_is_less(a,b));
+    ck_assert_int_eq(1, s21_is_less_or_equal(a,b));
+    ck_assert_int_eq(0, s21_is_greater_or_equal(a,b));
+    ck_assert_int_eq(0, s21_is_greater(a,b));
+    ck_assert_int_eq(0, s21_is_equal(a,b));
+    ck_assert_int_eq(1, s21_is_not_equal(a,b));
+
+#test comparison_operators8
+    s21_decimal a = s21_str_to_decimal("-9228162514264337593543950335");
+    s21_decimal b = s21_str_to_decimal("9228162514264337593543950334");
+    ck_assert_int_eq(1, s21_is_less(a,b));
+    ck_assert_int_eq(1, s21_is_less_or_equal(a,b));
+    ck_assert_int_eq(0, s21_is_greater_or_equal(a,b));
+    ck_assert_int_eq(0, s21_is_greater(a,b));
+    ck_assert_int_eq(0, s21_is_equal(a,b));
+    ck_assert_int_eq(1, s21_is_not_equal(a,b));
+
+#test comparison_operators9
+    s21_decimal a = s21_str_to_decimal("-79228162514264337593543950335");
+    s21_decimal b = s21_str_to_decimal("-79228162514264337593543950334");
+    ck_assert_int_eq(1, s21_is_less(a,b));
+    ck_assert_int_eq(1, s21_is_less_or_equal(a,b));
+    ck_assert_int_eq(0, s21_is_greater_or_equal(a,b));
+    ck_assert_int_eq(0, s21_is_greater(a,b));
+    ck_assert_int_eq(0, s21_is_equal(a,b));
+    ck_assert_int_eq(1, s21_is_not_equal(a,b));
+
+#test comparison_operators10
+    s21_decimal a = s21_str_to_decimal("-792281625142643375935439503.3");
+    s21_decimal b = s21_str_to_decimal("-792281625142643375935439503.2");
+    ck_assert_int_eq(1, s21_is_less(a,b));
+    ck_assert_int_eq(1, s21_is_less_or_equal(a,b));
+    ck_assert_int_eq(0, s21_is_greater_or_equal(a,b));
+    ck_assert_int_eq(0, s21_is_greater(a,b));
+    ck_assert_int_eq(0, s21_is_equal(a,b));
+    ck_assert_int_eq(1, s21_is_not_equal(a,b));
+
+#test comparison_operators11
+    s21_decimal a = s21_str_to_decimal("-79228");
+    s21_decimal b = s21_str_to_decimal("-79228.0000");
+    ck_assert_int_eq(0, s21_is_less(a,b));
+    ck_assert_int_eq(1, s21_is_less_or_equal(a,b));
+    ck_assert_int_eq(1, s21_is_greater_or_equal(a,b));
+    ck_assert_int_eq(0, s21_is_greater(a,b));
+    ck_assert_int_eq(1, s21_is_equal(a,b));
+    ck_assert_int_eq(0, s21_is_not_equal(a,b));
+
+#test comparison_operators12
+    s21_decimal a = s21_str_to_decimal("4.000");
+    s21_decimal b = s21_str_to_decimal("4");
+    ck_assert_int_eq(0, s21_is_less(a,b));
+    ck_assert_int_eq(1, s21_is_less_or_equal(a,b));
+    ck_assert_int_eq(1, s21_is_greater_or_equal(a,b));
+    ck_assert_int_eq(0, s21_is_greater(a,b));
+    ck_assert_int_eq(1, s21_is_equal(a,b));
+    ck_assert_int_eq(0, s21_is_not_equal(a,b));
+
+#test converters1
+    int a = -345678;
+    s21_decimal a_decimal = {{0,0,0,0}};
+    s21_from_int_to_decimal(a, &a_decimal);
+    int multiplier = s21_get_bit_for_bits3 (a_decimal.bits[3], 31) == 1 ? -1 : 1;
+    int for_compare = a_decimal.bits[0] * multiplier;
+    ck_assert_int_eq(a, for_compare);
+
+#test converters2
+    int a = 345678;
+    s21_decimal a_decimal = {{0,0,0,0}};
+    s21_from_int_to_decimal(a, &a_decimal);
+    int multiplier = s21_get_bit_for_bits3 (a_decimal.bits[3], 31) == 1 ? -1 : 1;
+    int for_compare = a_decimal.bits[0] * multiplier;
+    ck_assert_int_eq(a, for_compare);
+
+
+#test converters3
+  float a = 566.745;
+  s21_decimal a_decimal;
+  ck_assert_int_eq(0, s21_from_float_to_decimal (a, &a_decimal));
+  float b = ((float)(a_decimal.bits[0]));
+  for (int k = s21_get_scaling_factor(a_decimal); k > 0; --k) b = b / 10;
+  if (s21_get_bit_for_bits3(a_decimal.bits[3], 31) == 1) b = -b; 
+  ck_assert_float_eq(a,b);
+
+#test converters4
+  float a = 566.7;
+  s21_decimal a_decimal;
+  ck_assert_int_eq(0, s21_from_float_to_decimal (a, &a_decimal));
+  float b = ((float)(a_decimal.bits[0]));
+  for (int k = s21_get_scaling_factor(a_decimal); k > 0; --k) b = b / 10;
+  if (s21_get_bit_for_bits3(a_decimal.bits[3], 31) == 1) b = -b; 
+  ck_assert_float_eq(a,b);
+
+#test converters5
+  float a = 56657.9457497;
+  s21_decimal a_decimal;
+  ck_assert_int_eq(0, s21_from_float_to_decimal (a, &a_decimal));
+  s21_decimal b_decimal = s21_str_to_decimal("56657.95");
+  ck_assert_int_eq(a_decimal.bits[0], b_decimal.bits[0]);
+  ck_assert_int_eq(a_decimal.bits[1], b_decimal.bits[1]);
+  ck_assert_int_eq(a_decimal.bits[2], b_decimal.bits[2]);
+  ck_assert_int_eq(a_decimal.bits[3], b_decimal.bits[3]);
+
+#test converters6
+  float a = 1234567500.12F;
+  s21_decimal a_decimal;
+  ck_assert_int_eq(0, s21_from_float_to_decimal (a, &a_decimal));
+  s21_decimal b_decimal = s21_str_to_decimal("1234568000");
+  ck_assert_int_eq(a_decimal.bits[0], b_decimal.bits[0]);
+  ck_assert_int_eq(a_decimal.bits[1], b_decimal.bits[1]);
+  ck_assert_int_eq(a_decimal.bits[2], b_decimal.bits[2]);
+  ck_assert_int_eq(a_decimal.bits[3], b_decimal.bits[3]);
+
+#test converters7
+  float a = 1234568500.12F;
+  s21_decimal a_decimal;
+  ck_assert_int_eq(0, s21_from_float_to_decimal (a, &a_decimal));
+  s21_decimal b_decimal = s21_str_to_decimal("1234568000");
+  ck_assert_int_eq(a_decimal.bits[0], b_decimal.bits[0]);
+  ck_assert_int_eq(a_decimal.bits[1], b_decimal.bits[1]);
+  ck_assert_int_eq(a_decimal.bits[2], b_decimal.bits[2]);
+  ck_assert_int_eq(a_decimal.bits[3], b_decimal.bits[3]);
+
+#test converters8
+  float a = 0.123456789;
+  s21_decimal a_decimal;
+  ck_assert_int_eq(0, s21_from_float_to_decimal (a, &a_decimal));
+  s21_decimal b_decimal = s21_str_to_decimal("0.1234568");
+  ck_assert_int_eq(a_decimal.bits[0], b_decimal.bits[0]);
+  ck_assert_int_eq(a_decimal.bits[1], b_decimal.bits[1]);
+  ck_assert_int_eq(a_decimal.bits[2], b_decimal.bits[2]);
+  ck_assert_int_eq(a_decimal.bits[3], b_decimal.bits[3]);
+
+#test converters9
+  float a = -123456789;
+  s21_decimal a_decimal;
+  ck_assert_int_eq(0, s21_from_float_to_decimal (a, &a_decimal));
+  s21_decimal b_decimal = s21_str_to_decimal("-123456800");
+  ck_assert_int_eq(a_decimal.bits[0], b_decimal.bits[0]);
+  ck_assert_int_eq(a_decimal.bits[1], b_decimal.bits[1]);
+  ck_assert_int_eq(a_decimal.bits[2], b_decimal.bits[2]);
+  ck_assert_int_eq(a_decimal.bits[3], b_decimal.bits[3]);
+
+#test converters10
+  float a = 0.123456789;
+  s21_decimal a_decimal;
+  ck_assert_int_eq(0, s21_from_float_to_decimal (a, &a_decimal));
+  s21_decimal b_decimal = s21_str_to_decimal("0.1234568");
+  ck_assert_int_eq(a_decimal.bits[0], b_decimal.bits[0]);
+  ck_assert_int_eq(a_decimal.bits[1], b_decimal.bits[1]);
+  ck_assert_int_eq(a_decimal.bits[2], b_decimal.bits[2]);
+  ck_assert_int_eq(a_decimal.bits[3], b_decimal.bits[3]);
+
+#test converters11
+  float a = -0.123456789;
+  s21_decimal a_decimal;
+  ck_assert_int_eq(0, s21_from_float_to_decimal (a, &a_decimal));
+  s21_decimal b_decimal = s21_str_to_decimal("-0.1234568");
+  ck_assert_int_eq(a_decimal.bits[0], b_decimal.bits[0]);
+  ck_assert_int_eq(a_decimal.bits[1], b_decimal.bits[1]);
+  ck_assert_int_eq(a_decimal.bits[2], b_decimal.bits[2]);
+  ck_assert_int_eq(a_decimal.bits[3], b_decimal.bits[3]);
+
+#test converters12
+  float a = 0.000000000000000000000000000003;
+  s21_decimal a_decimal;
+  ck_assert_int_eq(1, s21_from_float_to_decimal (a, &a_decimal));
+
+#test oconverters13
+  float a = 0.00000003;
+  s21_decimal a_decimal;
+  ck_assert_int_eq(0, s21_from_float_to_decimal (a, &a_decimal));
+  s21_decimal b_decimal = s21_str_to_decimal("0.0000000");
+  ck_assert_int_eq(a_decimal.bits[0], b_decimal.bits[0]);
+  ck_assert_int_eq(a_decimal.bits[1], b_decimal.bits[1]);
+  ck_assert_int_eq(a_decimal.bits[2], b_decimal.bits[2]);
+  ck_assert_int_eq(a_decimal.bits[3], b_decimal.bits[3]);
+
+#test converters14
+ s21_decimal a_decimal = s21_str_to_decimal("12.7");
+ float a = 0; s21_from_decimal_to_float(a_decimal,&a);
+ float b = 12.7;
+ ck_assert_float_eq(a,b);
+
+ #test converters15
+ s21_decimal a_decimal = s21_str_to_decimal("2.045");
+ float a = 0; s21_from_decimal_to_float(a_decimal,&a);
+ float b = 2.045;
+ ck_assert_float_eq(a,b);
+
+#test converters16
+ s21_decimal a_decimal = s21_str_to_decimal("1.045");
+ float a = 0; s21_from_decimal_to_float(a_decimal,&a);
+ float b = 1.045;
+ ck_assert_float_eq(a,b);
+
+ #test converters17
+ s21_decimal a_decimal = s21_str_to_decimal("1.045");
+ float a = 0; s21_from_decimal_to_float(a_decimal,&a);
+ float b = 1.045;
+ ck_assert_float_eq(a,b);
+
+#test converters18
+ s21_decimal a_decimal = s21_str_to_decimal("1.045");
+ int a = 0; s21_from_decimal_to_int(a_decimal,&a);
+ ck_assert_float_eq(a,1);
+
+ #test converters19
+ s21_decimal a_decimal = s21_str_to_decimal("-1045");
+ int a; s21_from_decimal_to_int(a_decimal,&a);
+ ck_assert_float_eq(a,-1045);
+
+#test converters20
+ s21_decimal a_decimal = s21_str_to_decimal("-104.5647578458948");
+ int a = 0; ck_assert_float_eq(0,s21_from_decimal_to_int(a_decimal,&a));
+ ck_assert_float_eq(a,-104);
+
+ #test converters21
+ s21_decimal a_decimal = s21_str_to_decimal("-1045647578458948835");
+ int a = 0; s21_from_decimal_to_int(a_decimal,&a);
+ ck_assert_float_eq(1,s21_from_decimal_to_int(a_decimal,&a));
+
+#test other_functions1
+    s21_decimal a = s21_str_to_decimal("4568093873455675.948464623");
+    s21_decimal b;
+    ck_assert_int_eq(0, s21_negate(a, &b));
+    ck_assert_int_eq(a.bits[0], b.bits[0]);
+    ck_assert_int_eq(a.bits[1], b.bits[1]);
+    ck_assert_int_eq(a.bits[2], b.bits[2]);
+    ck_assert_int_ne( s21_get_bit_for_bits3(a.bits[3], 31), s21_get_bit_for_bits3(b.bits[3], 31) );
+
+#test other_functions2
+    s21_decimal a = s21_str_to_decimal("-4568093873455675.948464623");
+    s21_decimal b;
+    ck_assert_int_eq(0, s21_negate(a, &b));
+    ck_assert_int_eq(a.bits[0], b.bits[0]);
+    ck_assert_int_eq(a.bits[1], b.bits[1]);
+    ck_assert_int_eq(a.bits[2], b.bits[2]);
+    ck_assert_int_ne( s21_get_bit_for_bits3(a.bits[3], 31), s21_get_bit_for_bits3(b.bits[3], 31) );
+
+#test other_functions3
+    s21_decimal a = s21_str_to_decimal("-0.000000948464623");
+    s21_decimal b;
+    ck_assert_int_eq(0, s21_negate(a, &b));
+    ck_assert_int_eq(a.bits[0], b.bits[0]);
+    ck_assert_int_eq(a.bits[1], b.bits[1]);
+    ck_assert_int_eq(a.bits[2], b.bits[2]);
+    ck_assert_int_ne( s21_get_bit_for_bits3(a.bits[3], 31), s21_get_bit_for_bits3(b.bits[3], 31));
+
+#test other_functions4
+    s21_decimal a = s21_str_to_decimal("-0.000000948464623");
+    s21_decimal b; s21_floor(a,&b);
+    s21_decimal c = s21_str_to_decimal("-1");
+    ck_assert_int_eq(c.bits[0], b.bits[0]);
+    ck_assert_int_eq(c.bits[1], b.bits[1]);
+    ck_assert_int_eq(c.bits[2], b.bits[2]);
+    ck_assert_int_eq(c.bits[3], b.bits[3]);
+    s21_truncate(a,&b);
+    c = s21_str_to_decimal("-0");
+    ck_assert_int_eq(c.bits[0], b.bits[0]);
+    ck_assert_int_eq(c.bits[1], b.bits[1]);
+    ck_assert_int_eq(c.bits[2], b.bits[2]);
+    ck_assert_int_eq(c.bits[3], b.bits[3]);
+    s21_round(a,&b);
+    c = s21_str_to_decimal("-0");
+    ck_assert_int_eq(c.bits[0], b.bits[0]);
+    ck_assert_int_eq(c.bits[1], b.bits[1]);
+    ck_assert_int_eq(c.bits[2], b.bits[2]);
+    ck_assert_int_eq(c.bits[3], b.bits[3]);
+
+#test other_functions5
+    s21_decimal a = {{0,0,0,2}};
+    s21_decimal b;
+    ck_assert_int_eq(1,s21_floor(a,&b));
+    ck_assert_int_eq(1,s21_truncate(a,&b));
+    ck_assert_int_eq(1,s21_round(a,&b));
+    ck_assert_int_eq(1,s21_negate(a,&b));
+
+#test other_functions6
+    s21_decimal a = {{0,0,0,15467}};
+    s21_decimal b;
+    ck_assert_int_eq(1,s21_floor(a,&b));
+    ck_assert_int_eq(1,s21_truncate(a,&b));
+    ck_assert_int_eq(1,s21_round(a,&b));
+    ck_assert_int_eq(1,s21_negate(a,&b));
+
+  #test arithmetic_operations1
+    s21_decimal a = s21_str_to_decimal("-45.6");
+    s21_decimal b = s21_str_to_decimal("15.2");
+    s21_decimal c;
+    s21_add(a,b,&c);
+    s21_decimal d = s21_str_to_decimal("-30.4");
+    ck_assert_int_eq(1, s21_is_equal(c,d));
+    s21_sub(a,b,&c);
+    d = s21_str_to_decimal("-60.8");
+    ck_assert_int_eq(1, s21_is_equal(c,d));
+    s21_mul(a,b,&c);
+    d = s21_str_to_decimal("-693.12");
+    ck_assert_int_eq(1, s21_is_equal(c,d));
+    s21_div(a,b,&c);
+    d = s21_str_to_decimal("-3");
+    ck_assert_int_eq(1, s21_is_equal(c,d));
+
+  #test arithmetic_operations2
+    s21_decimal a = s21_str_to_decimal("79228162514264337593543950335");
+    s21_decimal b = s21_str_to_decimal("1");
+    s21_decimal c;
+    s21_decimal d;
+    ck_assert_int_eq(1, s21_add(a,b,&c));
+    s21_sub(a,b,&c);
+    d = s21_str_to_decimal("79228162514264337593543950334");
+    ck_assert_int_eq(1, s21_is_equal(c,d));
+    s21_mul(a,b,&c);
+    d = s21_str_to_decimal("79228162514264337593543950335");
+    ck_assert_int_eq(1, s21_is_equal(c,d));
+    s21_div(a,b,&c);
+    d = s21_str_to_decimal("79228162514264337593543950335");
+    ck_assert_int_eq(1, s21_is_equal(c,d));
+
+  #test arithmetic_operations3
+    s21_decimal a = s21_str_to_decimal("-79228162514264337593543950335");
+    s21_decimal b = s21_str_to_decimal("1");
+    s21_decimal c;
+    s21_decimal d;
+    s21_add(a,b,&c);
+    d = s21_str_to_decimal("-79228162514264337593543950334");
+    ck_assert_int_eq(1, s21_is_equal(c,d));
+    ck_assert_int_eq(2,s21_sub(a,b,&c));
+    s21_mul(a,b,&c);
+    d = s21_str_to_decimal("-79228162514264337593543950335");
+    ck_assert_int_eq(1, s21_is_equal(c,d));
+    s21_div(a,b,&c);
+    d = s21_str_to_decimal("-79228162514264337593543950335");
+    ck_assert_int_eq(1, s21_is_equal(c,d));
+
+  #test arithmetic_operations4
+    s21_decimal a = s21_str_to_decimal("-792281625.14264337593543950335");
+    s21_decimal b = s21_str_to_decimal("-792281625142643375.93543950335");
+    s21_decimal c;
+    s21_decimal d;
+    s21_add(a,b,&c);
+    d = s21_str_to_decimal("-792281625934925001.0780828793");
+    ck_assert_int_eq(1, s21_is_equal(c,d));
+    s21_sub(a,b,&c);
+    d = s21_str_to_decimal("792281624350361750.79279612741");
+    ck_assert_int_eq(1, s21_is_equal(c,d));
+    
+
+    #test arithmetic_operations5
+    s21_decimal a = s21_str_to_decimal("-792281625.14264337593543950335");
+    s21_decimal b = s21_str_to_decimal("0");
+    s21_decimal c;
+    s21_decimal d;
+    s21_add(a,b,&c);
+    d = s21_str_to_decimal("-792281625.14264337593543950335");
+    ck_assert_int_eq(1, s21_is_equal(c,d));
+    s21_sub(a,b,&c);
+    d = s21_str_to_decimal("-792281625.14264337593543950335");
+    ck_assert_int_eq(1, s21_is_equal(c,d));
+    s21_mul(a,b,&c);
+    d = s21_str_to_decimal("0");
+    ck_assert_int_eq(1, s21_is_equal(c,d));
+    ck_assert_int_eq(3, s21_div(a,b,&c));
+
+  #test arithmetic_operations6
+    s21_decimal a = s21_str_to_decimal("-79228162514264337593543950335");
+    s21_decimal b = s21_str_to_decimal("2");
+    s21_decimal c;
+    s21_decimal d;
+    s21_add(a,b,&c);
+    d = s21_str_to_decimal("-79228162514264337593543950333");
+    ck_assert_int_eq(1, s21_is_equal(c,d));
+    ck_assert_int_eq (2, s21_sub(a,b,&c));
+    ck_assert_int_eq (2, s21_mul(a,b,&c));
+
+    #test arithmetic_operations7
+    s21_decimal a = s21_str_to_decimal("-79.3");
+    s21_decimal b = s21_str_to_decimal("-56.3");
+    s21_decimal c;
+    s21_decimal d;
+    s21_add(a,b,&c);
+    d = s21_str_to_decimal("-135.6");
+    ck_assert_int_eq(1, s21_is_equal(c,d));
+    s21_sub(a,b,&c);
+    d = s21_str_to_decimal("-23");
+    ck_assert_int_eq(1, s21_is_equal(c,d));
+
+    #test arithmetic_operations8
+    s21_decimal a = s21_str_to_decimal("5.3");
+    s21_decimal b = s21_str_to_decimal("-56.3");
+    s21_decimal c;
+    s21_decimal d;
+    s21_add(a,b,&c);
+    d = s21_str_to_decimal("-51");
+    ck_assert_int_eq(1, s21_is_equal(c,d));
+    s21_sub(a,b,&c);
+    d = s21_str_to_decimal("61.6");
+    ck_assert_int_eq(1, s21_is_equal(c,d));
+
+    #test arithmetic_operations9
+    s21_decimal a = s21_str_to_decimal("500.3");
+    s21_decimal b = s21_str_to_decimal("-56.3");
+    s21_decimal c;
+    s21_decimal d;
+    s21_sub(a,b,&c);
+    d = s21_str_to_decimal("556.6");
+    ck_assert_int_eq(1, s21_is_equal(c,d));
+    s21_add(a,b,&c);
+    d = s21_str_to_decimal("444");
+    ck_assert_int_eq(1, s21_is_equal(c,d));
+    a = s21_str_to_decimal("567");
+    b = s21_str_to_decimal("800");
+    s21_sub(a,b,&c);
+    d = s21_str_to_decimal("-233");
+    ck_assert_int_eq(1, s21_is_equal(c,d));
+    s21_add(a,b,&c);
+    d = s21_str_to_decimal("1367");
+    ck_assert_int_eq(1, s21_is_equal(c,d));
+    a = s21_str_to_decimal("-567");
+    b = s21_str_to_decimal("800");
+    s21_sub(a,b,&c);
+    d = s21_str_to_decimal("-1367");
+    ck_assert_int_eq(1, s21_is_equal(c,d));
+    s21_add(a,b,&c);
+    d = s21_str_to_decimal("233");
+    ck_assert_int_eq(1, s21_is_equal(c,d));
+
+    #test arithmetic_operations11
+    s21_decimal a = s21_str_to_decimal("1");
+    s21_decimal b = s21_str_to_decimal("6");
+    s21_decimal c;
+    s21_decimal d;
+    s21_div(a,b,&c);
+    d = s21_str_to_decimal("0.1666666666666666666666666667");
+    ck_assert_int_eq(1, s21_is_equal(c,d));
+
+    #test arithmetic_operations12
+    s21_decimal a = s21_str_to_decimal("79228162514264337593543950328");
+    s21_decimal b = s21_str_to_decimal("-0.9999999999999999999999999999");
+    s21_decimal c;
+    ck_assert_int_eq(2, s21_div(a,b,&c));
+
+    #test arithmetic_operations13
+    s21_decimal a = s21_str_to_decimal("59");
+    s21_decimal b = s21_str_to_decimal("-67");
+    s21_decimal c;
+    s21_decimal d;
+    s21_div(a,b,&c);
+    d = s21_str_to_decimal("-0.880597014925373134328358209");
+    ck_assert_int_eq(1, s21_is_equal(c,d));
+
+    #test arithmetic_operations14
+    s21_decimal a = s21_str_to_decimal("79228162514264337593543950328");
+    s21_decimal b = s21_str_to_decimal("-9");
+    s21_decimal c;
+    ck_assert_int_eq(2, s21_mul(a,b,&c));
+
+    #test arithmetic_operations15
+    s21_decimal a = s21_str_to_decimal("59");
+    s21_decimal b = s21_str_to_decimal("-67");
+    s21_decimal c;
+    s21_decimal d;
+    s21_div(a,b,&c);
+    d = s21_str_to_decimal("-0.880597014925373134328358209");
+    ck_assert_int_eq(1, s21_is_equal(c,d));
+
+    #test arithmetic_operations16
+    s21_decimal a = s21_str_to_decimal("5545971.3759985036315480765235");
+    s21_decimal b = s21_str_to_decimal("0.7");
+    s21_decimal c;
+    s21_decimal d;
+    s21_div(a,b,&c);
+    d = s21_str_to_decimal("7922816.251426433759354395034");
+    ck_assert_int_eq(1, s21_is_equal(c,d));
+
+    #test arithmetic_operations17
+    s21_decimal a = s21_str_to_decimal("55459713759985036315480765235");
+    s21_decimal b = s21_str_to_decimal("0.0007");
+    s21_decimal c;
+    ck_assert_int_eq(1, s21_div(a,b,&c));
+    
